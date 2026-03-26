@@ -1,0 +1,12 @@
+services:
+  templates:
+    build:
+      context: .
+      dockerfile: Containerfile
+      target: runtime
+    image: localhost/ci-cd-email-templates:latest
+    environment:
+      APP_NAME:
+      OUTPUT_DIR: /workspace/build/html
+    volumes:
+      - ./build/html:/workspace/build/html:Z

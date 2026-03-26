@@ -1,0 +1,32 @@
+{
+  "name": "ci-cd-email-templates",
+  "version": "0.1.0",
+  "description": "TSX email templates for CI/CD pipeline success and failure notifications.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ci-cd-email-templates": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "render": "node dist/cli.js",
+    "start": "node dist/cli.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
