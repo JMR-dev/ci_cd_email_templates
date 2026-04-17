@@ -63,13 +63,15 @@ The workflow at `.github/workflows/release.yml`:
 2. runs the renderer to produce HTML files
 3. uploads the generated templates to a Cloudflare R2 bucket
 
-Required GitHub secrets:
+The `release` job targets the `Production` GitHub Actions environment.
+
+Required `Production` environment secrets:
 
 - `CF_R2_ACCESS_KEY_ID`
 - `CF_R2_SECRET_ACCESS_KEY`
 - `CF_R2_ACCOUNT_ID`
 - `CF_R2_BUCKET`
 
-Optional GitHub variable:
+Optional `Production` environment variable:
 
 - `CF_R2_PREFIX`

@@ -41,6 +41,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     needs: build
+    environment: Production
     permissions:
       contents: read
     steps:
@@ -49,6 +50,25 @@ jobs:
         with:
           name: rendered-email-templates
           path: release/html
+
+      - name: Validate Cloudflare R2 configuration
+        env:
+          CF_R2_ACCESS_KEY_ID: ${{ secrets.CF_R2_ACCESS_KEY_ID }}
+          CF_R2_SECRET_ACCESS_KEY: ${{ secrets.CF_R2_SECRET_ACCESS_KEY }}
+          CF_R2_ACCOUNT_ID: ${{ secrets.CF_R2_ACCOUNT_ID }}
+          CF_R2_BUCKET: ${{ secrets.CF_R2_BUCKET }}
+        run: |
+          missing=()
+          for name in CF_R2_ACCESS_KEY_ID CF_R2_SECRET_ACCESS_KEY CF_R2_ACCOUNT_ID CF_R2_BUCKET; do
+            if [ -z "${!name}" ]; then
+              missing+=("$name")
+            fi
+          done
+
+          if [ "${#missing[@]}" -gt 0 ]; then
+            printf 'Missing required GitHub Actions secrets for the Production environment: %s\n' "${missing[*]}" >&2
+            exit 1
+          fi
 
       - name: Upload templates to Cloudflare R2
         env:
