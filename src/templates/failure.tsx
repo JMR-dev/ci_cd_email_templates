@@ -5,9 +5,9 @@ export interface FailureTemplateOptions {
   appName?: string;
 }
 
-export function renderFailureTemplate({
+export async function renderFailureTemplate({
   appName = APP_NAME_PLACEHOLDER
-}: FailureTemplateOptions = {}): string {
+}: FailureTemplateOptions = {}): Promise<string> {
   return renderPipelineStatusTemplate({
     appName,
     bannerLabel: "Failure",

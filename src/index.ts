@@ -18,11 +18,13 @@ export interface RenderedTemplates {
   failure: string;
 }
 
-export function renderAllTemplates({
+export async function renderAllTemplates({
   appName = APP_NAME_PLACEHOLDER
-}: RenderAllTemplatesOptions = {}): RenderedTemplates {
-  return {
-    success: renderSuccessTemplate({ appName }),
-    failure: renderFailureTemplate({ appName })
-  };
+}: RenderAllTemplatesOptions = {}): Promise<RenderedTemplates> {
+  const [success, failure] = await Promise.all([
+    renderSuccessTemplate({ appName }),
+    renderFailureTemplate({ appName })
+  ]);
+
+  return { success, failure };
 }

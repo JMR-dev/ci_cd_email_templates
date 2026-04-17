@@ -1,3 +1,5 @@
+import { format } from "prettier";
+
 export type StyleValue =
   | string
   | Record<string, string | number | null | undefined>;
@@ -70,8 +72,11 @@ export function h(type: NodeType, props: Props | null, ...children: Child[]): Ch
   };
 }
 
-export function renderEmail(node: Child): string {
-  return minifyHtml(`<!DOCTYPE html>${renderNode(node)}`);
+export async function renderEmail(node: Child): Promise<string> {
+  return format(`<!DOCTYPE html>${renderNode(node)}`, {
+    parser: "html",
+    printWidth: 100
+  });
 }
 
 function renderNode(node: Child): string {
@@ -140,13 +145,6 @@ function escapeHtml(value: string): string {
 
 function escapeAttribute(value: string): string {
   return escapeHtml(value).replaceAll("\"", "&quot;");
-}
-
-function minifyHtml(html: string): string {
-  return html
-    .replace(/>\s+</g, "><")
-    .replace(/\s{2,}/g, " ")
-    .trim();
 }
 
 declare global {

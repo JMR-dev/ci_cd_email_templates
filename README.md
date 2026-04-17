@@ -1,6 +1,6 @@
 # CI/CD Email Templates
 
-TSX-based email templates for CI/CD pipeline success and failure notifications. The package renders minified HTML for both templates, writes them to disk, and emits the rendered templates on stdout as JSON for pipeline automation.
+TSX-based email templates for CI/CD pipeline success and failure notifications. The package renders Prettier-formatted HTML for both templates, writes it to disk, and emits readable HTML blocks on stdout for pipeline automation.
 
 ## Placeholder
 
@@ -16,14 +16,14 @@ Pipeline logic can either:
 Build the package:
 
 ```bash
-npm install
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build
 ```
 
 Render the templates:
 
 ```bash
-npm start
+pnpm start
 ```
 
 By default this writes:
@@ -34,7 +34,7 @@ By default this writes:
 Override the application name or output directory with environment variables:
 
 ```bash
-APP_NAME=my-service OUTPUT_DIR=./out npm start
+APP_NAME=my-service OUTPUT_DIR=./out pnpm start
 ```
 
 ## Podman lifecycle
@@ -63,13 +63,15 @@ The workflow at `.github/workflows/release.yml`:
 2. runs the renderer to produce HTML files
 3. uploads the generated templates to a Cloudflare R2 bucket
 
-Required GitHub secrets:
+The `release` job targets the `Production` GitHub Actions environment.
+
+Required `Production` environment secrets:
 
 - `CF_R2_ACCESS_KEY_ID`
 - `CF_R2_SECRET_ACCESS_KEY`
 - `CF_R2_ACCOUNT_ID`
 - `CF_R2_BUCKET`
 
-Optional GitHub variable:
+Optional `Production` environment variable:
 
 - `CF_R2_PREFIX`

@@ -13,7 +13,7 @@ import {
 async function main(): Promise<void> {
   const appName = process.env.APP_NAME?.trim() || APP_NAME_PLACEHOLDER;
   const outputDir = resolve(process.cwd(), process.env.OUTPUT_DIR?.trim() || DEFAULT_OUTPUT_DIR);
-  const templates = renderAllTemplates({ appName });
+  const templates = await renderAllTemplates({ appName });
 
   await mkdir(outputDir, { recursive: true });
 
@@ -23,15 +23,17 @@ async function main(): Promise<void> {
   ]);
 
   process.stdout.write(
-    `${JSON.stringify(
-      {
-        appName,
-        outputDir,
-        templates
-      },
-      null,
-      2
-    )}\n`
+    [
+      `Rendered templates for ${appName}`,
+      `Output directory: ${outputDir}`,
+      "",
+      `=== ${TEMPLATE_FILE_NAMES.success} ===`,
+      templates.success.trimEnd(),
+      "",
+      `=== ${TEMPLATE_FILE_NAMES.failure} ===`,
+      templates.failure.trimEnd(),
+      ""
+    ].join("\n")
   );
 }
 
