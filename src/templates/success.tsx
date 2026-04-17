@@ -5,9 +5,9 @@ export interface SuccessTemplateOptions {
   appName?: string;
 }
 
-export function renderSuccessTemplate({
+export async function renderSuccessTemplate({
   appName = APP_NAME_PLACEHOLDER
-}: SuccessTemplateOptions = {}): string {
+}: SuccessTemplateOptions = {}): Promise<string> {
   return renderPipelineStatusTemplate({
     appName,
     bannerLabel: "Success",

@@ -1,5 +1,5 @@
 import { APP_NAME_PLACEHOLDER } from "../constants.js";
-import { Fragment, h, renderEmail } from "../lib/jsx.js";
+import { h, renderEmail } from "../lib/jsx.js";
 
 export interface PipelineStatusTemplateProps {
   appName?: string;
@@ -183,11 +183,6 @@ export function PipelineStatusTemplate({
                     </table>
                   </td>
                 </tr>
-                <tr>
-                  <td style={footerStyle}>
-                    This message was generated from the CI/CD notification template package.
-                  </td>
-                </tr>
               </table>
             </td>
           </tr>
@@ -197,6 +192,8 @@ export function PipelineStatusTemplate({
   );
 }
 
-export function renderPipelineStatusTemplate(props: PipelineStatusTemplateProps): string {
+export async function renderPipelineStatusTemplate(
+  props: PipelineStatusTemplateProps
+): Promise<string> {
   return renderEmail(<PipelineStatusTemplate {...props} />);
 }
